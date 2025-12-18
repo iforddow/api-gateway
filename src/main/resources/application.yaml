@@ -1,0 +1,15 @@
+server:
+  port: 9800
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: auth-service-route
+              uri: ${AUTH_SERVICE_URI:http://localhost:9875}
+              predicates:
+                - Path=/auth/**
+              filters:
+                - StripPrefix=1
